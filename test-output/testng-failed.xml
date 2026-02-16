@@ -10,7 +10,6 @@
           <include name="cart"/>
           <include name="OrderConfirm"/>
           <include name="start"/>
-          <include name="electronics"/>
         </methods>
       </class> <!-- test.Test -->
     </classes>

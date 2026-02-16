@@ -1,5 +1,7 @@
 package Pages;
 
+import static org.testng.Assert.assertTrue;
+
 import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
@@ -9,6 +11,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.asserts.SoftAssert;
 
 public class MyAccount {
 	
@@ -50,6 +53,10 @@ public class MyAccount {
 	public void addNew() {
 		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
 		wait.until(ExpectedConditions.elementToBeClickable(add));
+		SoftAssert s=new SoftAssert();
+		boolean n=add.isEnabled();
+		assertTrue(n);
+		s.assertAll();
 		add.click();
 	}
 	
@@ -71,15 +78,11 @@ public class MyAccount {
 	}
 	public void country(String c) {
 		Select s=new Select(ctry);
-		//WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(30));
-		//wait.until(ExpectedConditions.elementToBeSelected(ctry));
 		s.selectByVisibleText(c);
 		
 	}
 	public void state(String s) {
 		Select p=new Select(st);
-		//WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(30));
-		//wait.until(ExpectedConditions.elementToBeSelected(st));
 		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
 		wait.until(ExpectedConditions.visibilityOf(ctry));
 		p.selectByVisibleText(s);;

@@ -11,6 +11,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.asserts.SoftAssert;
 
 public class ShoppingCart {
 
@@ -34,18 +35,8 @@ public class ShoppingCart {
 		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(40));
 		wait.until(ExpectedConditions.visibilityOf(sCart));
 		sCart.click();
-		//Actions act=new Actions(driver);
-		//act.moveToElement(sCart);
-		//act.build().perform();
-		
 	}
-	/*
-	public void goToCart() {
-		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
-		wait.until(ExpectedConditions.elementToBeClickable(go));
-		go.click();
-	}
-	*/
+
 	public void country(String c) {
 
 		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
@@ -74,6 +65,10 @@ public class ShoppingCart {
 	}
 	public void TandC(){
 		term.click();
+		SoftAssert s=new SoftAssert();
+		boolean b=term.isSelected();
+		s.assertTrue(b);
+		s.assertAll();
 		
 	}
 	public void checkOut() {

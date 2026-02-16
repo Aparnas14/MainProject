@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.asserts.SoftAssert;
 
 public class CheckOut {
 	
@@ -66,6 +67,10 @@ public class CheckOut {
 	public void finalConfirm(){
 		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
 		wait.until(ExpectedConditions.elementToBeClickable(ok));
+		SoftAssert s=new SoftAssert();
+		boolean g=ok.isEnabled();
+		s.assertTrue(g);
+		s.assertAll();
 		ok.click();
 	}
 }

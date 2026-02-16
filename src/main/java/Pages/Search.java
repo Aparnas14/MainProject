@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.asserts.SoftAssert;
 
 public class Search {
 
@@ -27,6 +28,10 @@ public class Search {
 	public void srch() {
 		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
 		wait.until(ExpectedConditions.elementToBeClickable(ok));
+		SoftAssert s=new SoftAssert();
+		boolean v=ok.isEnabled();
+		s.assertTrue(v);
+		s.assertAll();
 		ok.click();
 }
 }

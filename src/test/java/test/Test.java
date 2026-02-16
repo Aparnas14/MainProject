@@ -47,6 +47,7 @@ public class Test extends Base{
 		l.log();
 		l.email("MaryCooper@gmail.com");
 		l.password("@Random123");
+		l.assertion();
 		l.submit();
 		
 	}
@@ -89,9 +90,6 @@ public class Test extends Base{
 		tests=extent.createTest("View Cart");
 		ShoppingCart sc=new ShoppingCart(driver);
 		sc.cart();
-		//Alert a=driver.switchTo().alert();
-		//a.dismiss();
-		//sc.goToCart();
 		sc.country("Canada");
 		Thread.sleep(2000);
 		sc.state("Ontario");
